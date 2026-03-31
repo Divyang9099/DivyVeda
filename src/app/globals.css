@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1a3b34;
+  --color-sage: #4a675e;
+  --color-sand: #f5f1e9;
+  --color-cream: #fcfbf8;
+  --color-gold: #b89150;
+  --color-leaf: #7ea47d;
+  --color-charcoal: #242424;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-outfit);
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+:root {
+  --background: #fcfbf8;
+  --foreground: #242424;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), serif;
+  font-weight: 700;
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #b89150 0%, #ecd694 50%, #b89150 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbar but keep scrollable */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Intro screen Vanilla JS logic */
+#intro-logo {
+  transition: all 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.move {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  transform: scale(0.4) translate(-50%, -50%);
+  transform-origin: top left;
+}
+
+@media (min-width: 768px) {
+  .move {
+    left: 40px;
+  }
+}
+
+.glow {
+  animation: glowAnim 0.8s ease;
+}
+
+@keyframes glowAnim {
+  0%   { filter: drop-shadow(0 0 0px #fff); }
+  50%  { filter: drop-shadow(0 0 20px #b89150); }
+  100% { filter: drop-shadow(0 0 0px #fff); }
+}
