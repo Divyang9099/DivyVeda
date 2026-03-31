@@ -43,7 +43,7 @@ export default function Navbar() {
       >
         {/* Standard Logo Container */}
         <Link href="/" className="flex flex-col items-start leading-tight relative overflow-visible group nav-logo-container">
-          <div className="flex flex-col items-start nav-logo">
+          <div className="flex flex-col items-start nav-logo opacity-100 transition-opacity duration-300" id="nav-logo-target" suppressHydrationWarning>
             <span className={`text-2xl md:text-3xl font-heading font-black tracking-tighter transition-colors duration-300 ${isScrolled ? 'text-forest' : 'text-white'}`}>
               DIVY<span className="font-medium italic">VEDA</span>
             </span>

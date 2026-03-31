@@ -51,29 +51,53 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `
           const runIntro = () => {
             const intro = document.getElementById("intro");
-            const logo = document.getElementById("intro-logo");
-            
-            if (!intro || !logo) return;
+            const introLogo = document.getElementById("intro-logo");
+            const navLogo = document.getElementById("nav-logo-target");
+
+            if (!intro || !introLogo || !navLogo) return;
+
+            // Hide actual navbar logo initially so intro logo handles it
+            navLogo.style.opacity = "0";
 
             // Step 1: Wait exactly 0.5 sec (500ms) then move
             setTimeout(() => {
-              logo.classList.add("move");
-            }, 500);
+              const rect = navLogo.getBoundingClientRect();
+              const logoRect = introLogo.getBoundingClientRect();
+              
+              // Find the scale by comparing heights dynamically
+              const scaleRatio = rect.height / logoRect.height;
+              
+              introLogo.style.position = "fixed";
+              // We lock its current position
+              introLogo.style.top = logoRect.top + "px";
+              introLogo.style.left = logoRect.left + "px";
+              introLogo.style.margin = "0";
+              
+              // Force browser reflow to accept the fixed pos before transitioning
+              void introLogo.offsetWidth;
+              
+              // Move intro logo exactly to navbar logo position and scale
+              introLogo.style.top = rect.top + "px";
+              introLogo.style.left = rect.left + "px";
+              introLogo.style.transform = "scale(" + scaleRatio + ")";
+              introLogo.style.transformOrigin = "top left";
+            }, 600);
 
             // Step 2: Fade out the black background as it moves
             setTimeout(() => {
-              intro.style.opacity = "0";
-              intro.style.transition = "opacity 0.8s ease";
-            }, 800);
+              intro.style.backgroundColor = "transparent";
+              intro.style.transition = "background-color 0.8s ease";
+            }, 600);
 
             // Step 3: Add glow as it arrives
             setTimeout(() => {
-              logo.classList.add("glow");
-            }, 1600);
+              introLogo.classList.add("glow");
+            }, 1700);
 
             // Step 4: Remove intro completely
             setTimeout(() => {
               intro.style.display = "none";
+              navLogo.style.opacity = "1";
             }, 2500);
           };
 
